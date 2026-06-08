@@ -1,0 +1,218 @@
+{
+  "name": "Pio",
+  "canvasSize": [
+    256,
+    256
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "image": "body.png",
+      "anchor": [
+        128,
+        190
+      ],
+      "zIndex": 0,
+      "bindings": [
+        {
+          "param": "breath",
+          "property": "scale_y",
+          "range": [
+            0.97,
+            1.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "image": "head.png",
+      "anchor": [
+        128,
+        95
+      ],
+      "parent": "body",
+      "zIndex": 1,
+      "bindings": [
+        {
+          "param": "head_y",
+          "property": "rotate",
+          "range": [
+            -12,
+            12
+          ]
+        },
+        {
+          "param": "head_z",
+          "property": "translate_x",
+          "range": [
+            -6,
+            6
+          ]
+        },
+        {
+          "param": "breath",
+          "property": "translate_y",
+          "range": [
+            -1.5,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hair",
+      "image": "hair.png",
+      "anchor": [
+        128,
+        55
+      ],
+      "parent": "head",
+      "zIndex": 3,
+      "bindings": [
+        {
+          "param": "head_y",
+          "property": "rotate",
+          "range": [
+            -6,
+            6
+          ]
+        },
+        {
+          "param": "breath",
+          "property": "translate_y",
+          "range": [
+            -2,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_left",
+      "image": "eye_left.png",
+      "anchor": [
+        110,
+        88
+      ],
+      "parent": "head",
+      "zIndex": 2,
+      "bindings": [
+        {
+          "param": "eye_l",
+          "property": "scale_y",
+          "range": [
+            0.15,
+            1.0
+          ]
+        },
+        {
+          "param": "smile",
+          "property": "scale_y",
+          "range": [
+            0.6,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_right",
+      "image": "eye_right.png",
+      "anchor": [
+        148,
+        88
+      ],
+      "parent": "head",
+      "zIndex": 2,
+      "bindings": [
+        {
+          "param": "eye_r",
+          "property": "scale_y",
+          "range": [
+            0.15,
+            1.0
+          ]
+        },
+        {
+          "param": "smile",
+          "property": "scale_y",
+          "range": [
+            0.6,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mouth",
+      "image": "mouth.png",
+      "anchor": [
+        128,
+        108
+      ],
+      "parent": "head",
+      "zIndex": 2,
+      "bindings": [
+        {
+          "param": "smile",
+          "property": "scale_x",
+          "range": [
+            0.8,
+            1.4
+          ]
+        },
+        {
+          "param": "smile",
+          "property": "scale_y",
+          "range": [
+            0.5,
+            1.3
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": {
+    "breath": {
+      "default": 0,
+      "min": -1,
+      "max": 1
+    },
+    "smile": {
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    "head_y": {
+      "default": 0,
+      "min": -1,
+      "max": 1
+    },
+    "head_z": {
+      "default": 0,
+      "min": -1,
+      "max": 1
+    },
+    "eye_l": {
+      "default": 1,
+      "min": 0,
+      "max": 1
+    },
+    "eye_r": {
+      "default": 1,
+      "min": 0,
+      "max": 1
+    },
+    "emotion": {
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    "energy": {
+      "default": 1,
+      "min": 0,
+      "max": 1
+    }
+  }
+}

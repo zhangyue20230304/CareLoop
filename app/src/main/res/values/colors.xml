@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="care_bg">#FFF1F0ED</color>
+    <color name="care_card">#FFFFFEFA</color>
+    <color name="care_card_alt">#FFF7F4EF</color>
+    <color name="care_primary">#FF88AECB</color>
+    <color name="care_primary_light">#FFE6EEF5</color>
+    <color name="care_success">#FFA7B89F</color>
+    <color name="care_success_bg">#FFEEF4EA</color>
+    <color name="care_warm">#FF8A7896</color>
+    <color name="care_warm_bg">#FFFAF8F3</color>
+    <color name="care_danger">#FF9B6A68</color>
+    <color name="care_danger_bg">#FFF6EDED</color>
+    <color name="care_text">#FF665A6F</color>
+    <color name="care_text_muted">#FF8B8290</color>
+    <color name="care_border">#FFE1DED8</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="pet_primary">#FF88AECB</color>
+    <color name="pet_primary_light">#FFE6EEF5</color>
+    <color name="chat_bg">#FFF1F0ED</color>
+    <color name="chat_bubble_pet">#FFFFFEFA</color>
+    <color name="chat_bubble_user">#FFEAF1F6</color>
+</resources>

@@ -1,0 +1,57 @@
+{
+  "id": "pio-ip-library",
+  "character": "Pio",
+  "generatedAt": "2026-05-30",
+  "generationMode": "imagegen built-in",
+  "style": "2D anime chibi desktop pet, violet witch cloak, lavender hair, soft blush face, gold star accents, red heart charm",
+  "assets": [
+    {
+      "id": "character-sheet",
+      "title": "角色设定页",
+      "path": "/ip-library/pio/pio-character-sheet.png",
+      "file": "pio-character-sheet.png",
+      "use": "正面、侧面、背面和细节参考，适合后续 Live2D 拆件和统一角色比例"
+    },
+    {
+      "id": "expression-stickers",
+      "title": "表情贴纸页",
+      "path": "/ip-library/pio/pio-expression-stickers.png",
+      "file": "pio-expression-stickers.png",
+      "use": "表情、状态反馈、聊天贴纸、通知动效参考"
+    },
+    {
+      "id": "outfit-variants",
+      "title": "服装变体页",
+      "path": "/ip-library/pio/pio-outfit-variants.png",
+      "file": "pio-outfit-variants.png",
+      "use": "皮肤系统、活动装扮、商城或收藏页概念"
+    },
+    {
+      "id": "accessory-props",
+      "title": "道具小物页",
+      "path": "/ip-library/pio/pio-accessory-props.png",
+      "file": "pio-accessory-props.png",
+      "use": "互动奖励、UI 小图标、桌宠手持道具、动画配件"
+    },
+    {
+      "id": "interaction-keyframes",
+      "title": "互动关键帧页",
+      "path": "/ip-library/pio/pio-interaction-keyframes.png",
+      "file": "pio-interaction-keyframes.png",
+      "use": "点击、拖拽、投喂、阅读、低电量、爱心反馈等动作参考"
+    },
+    {
+      "id": "key-visual",
+      "title": "主视觉",
+      "path": "/ip-library/pio/pio-key-visual.png",
+      "file": "pio-key-visual.png",
+      "use": "官网首屏、应用商店图、路演/PPT、品牌海报"
+    }
+  ],
+  "nextSteps": [
+    "挑选最稳定的角色设定作为唯一 canonical 版本",
+    "从角色设定页拆分 head、hair、body、eyes、mouth、accessory 等 Live2D 部件",
+    "按表情页扩展 blink、smile、sleep、hungry、love 等状态参数",
+    "把主视觉接入官网 Hero 或素材展示组件"
+  ]
+}

@@ -1,0 +1,41 @@
+# Android / Gradle
+.gradle/
+build/
+app/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+.vscode/
+*.iml
+
+# APK / signing outputs
+*.apk
+*.aab
+*.ap_
+*.jks
+*.keystore
+
+# Node website
+website/node_modules/
+website/dist/
+
+# Temporary files and local captures
+tmp/
+/screenshot*.png
+/ss_*.png
+/pio_*.png
+/test_*.png
+/atlas_thumb.png
+/termux_screen*.png
+/pio_b64.txt
+
+# Python helpers
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db

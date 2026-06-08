@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/care_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="人物形象编辑"
+            android:textColor="@color/care_text"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_agent_edit_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="这是 AI 陪伴形象，不是真人在线。"
+            android:textColor="@color/care_text_muted"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/card_bg"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <ImageView
+                android:id="@+id/iv_agent_preview"
+                android:layout_width="132dp"
+                android:layout_height="132dp"
+                android:background="@drawable/photo_placeholder_bg"
+                android:scaleType="fitCenter" />
+
+            <TextView
+                android:id="@+id/tv_agent_preview_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="这就是当前生成的 AI 陪伴形象。"
+                android:textColor="@color/care_text_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="形象名字"
+                android:textColor="@color/care_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="这个名字会显示在陪伴形象和时光档案里。"
+                android:textColor="@color/care_text_muted"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/et_agent_name"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_bg"
+                android:hint="名字"
+                android:paddingHorizontal="12dp"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="和您的关系"
+                android:textColor="@color/care_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="用来决定陪伴形象说话时的身份感。"
+                android:textColor="@color/care_text_muted"
+                android:textSize="13sp" />
+
+            <Spinner
+                android:id="@+id/sp_agent_relation"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="照片里的时期"
+                android:textColor="@color/care_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="比如小时候、年轻时、工作时，会影响回忆和语气。"
+                android:textColor="@color/care_text_muted"
+                android:textSize="13sp" />
+
+            <Spinner
+                android:id="@+id/sp_agent_period"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="怎么称呼您"
+                android:textColor="@color/care_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="例如“妈妈”“爸”“阿姨”，会用在之后的对话里。"
+                android:textColor="@color/care_text_muted"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/et_agent_addressing"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_bg"
+                android:hint="称呼您"
+                android:paddingHorizontal="12dp"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="性格感觉"
+                android:textColor="@color/care_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="这里决定它说话时更像开朗、温柔、稳重还是细心。"
+                android:textColor="@color/care_text_muted"
+                android:textSize="13sp" />
+
+            <Spinner
+                android:id="@+id/sp_agent_personality"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="陪伴方式"
+                android:textColor="@color/care_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="这里决定它更常陪您聊天、鼓励、讲旧事或提醒生活。"
+                android:textColor="@color/care_text_muted"
+                android:textSize="13sp" />
+
+            <Spinner
+                android:id="@+id/sp_agent_comfort"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="照片背后的故事"
+                android:textColor="@color/care_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="写一点关于这张照片、这个时期或这个人的回忆。"
+                android:textColor="@color/care_text_muted"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/et_agent_story"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_bg"
+                android:gravity="top"
+                android:hint="照片背后的故事"
+                android:inputType="textMultiLine"
+                android:padding="12dp"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btn_save_agent_profile"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/button_primary_bg"
+                android:backgroundTint="@color/care_primary"
+                app:backgroundTint="@color/care_primary"
+                android:text="保存形象"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/btn_delete_agent_profile"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/button_danger_bg"
+                android:backgroundTint="@color/care_danger_bg"
+                app:backgroundTint="@color/care_danger_bg"
+                android:text="删除形象"
+                android:textAllCaps="false"
+                android:textColor="@color/care_danger"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
+

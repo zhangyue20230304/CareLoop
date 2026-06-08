@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>*{margin:0;padding:0;pointer-events:none;}html,body{width:100%;height:100%;overflow:hidden;background:transparent;}canvas{width:100%;height:100%;}</style>
+</head>
+<body>
+<script src="live2d_core.min.js"></script>
+<script src="pixi.min.js"></script>
+<script src="cubism2.min.js"></script>
+<script>
+var app = new PIXI.Application({
+  width: 300,
+  height: 300,
+  transparent: true,
+  preserveDrawingBuffer: true,
+  autoStart: true
+});
+document.body.appendChild(app.view);
+console.log('LIVE2D:pixi app created');
+
+var currentModel = null;
+PIXI.live2d.Live2DModel.from('model/index.json').then(function(model){
+  console.log('LIVE2D:model loaded!');
+  currentModel = model;
+  model.scale.set(0.4);
+  model.anchor.set(0.5, 0.5);
+  model.x = 150;
+  model.y = 150;
+  app.stage.addChild(model);
+  console.log('LIVE2D:model added to stage');
+}).catch(function(e){
+  console.log('LIVE2D:model error: '+e.message);
+});
+
+function captureFrame(){
+  try{return app.view.toDataURL('image/png');}catch(e){return '';}
+}
+function isModelReady(){return !!currentModel;}
+function setSmile(v){if(currentModel)try{currentModel.internalModel.coreModel.setParamFloat('PARAM_MOUTH_OPEN_Y',v);}catch(e){}}
+function setHeadAngleX(v){if(currentModel)try{currentModel.internalModel.coreModel.setParamFloat('PARAM_ANGLE_X',v*30);}catch(e){}}
+function setHeadAngleY(v){if(currentModel)try{currentModel.internalModel.coreModel.setParamFloat('PARAM_ANGLE_Y',v*30);}catch(e){}}
+function setHeadAngleZ(v){if(currentModel)try{currentModel.internalModel.coreModel.setParamFloat('PARAM_ANGLE_Z',v*30);}catch(e){}}
+function setEyeOpenL(v){if(currentModel)try{currentModel.internalModel.coreModel.setParamFloat('PARAM_EYE_L_OPEN',v);}catch(e){}}
+function setEyeOpenR(v){if(currentModel)try{currentModel.internalModel.coreModel.setParamFloat('PARAM_EYE_R_OPEN',v);}catch(e){}}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.pet.desktop.ui.home.HomeFragment"
+        android:label="陪伴" />
+
+    <fragment
+        android:id="@+id/nav_careloop"
+        android:name="com.pet.desktop.ui.care.CareLoopFragment"
+        android:label="一键记录" />
+
+    <fragment
+        android:id="@+id/nav_time_diary"
+        android:name="com.pet.desktop.ui.time.TimeDiaryFragment"
+        android:label="时光日记">
+        <action
+            android:id="@+id/action_time_diary_to_memory_detail"
+            app:destination="@id/nav_time_memory_detail" />
+        <action
+            android:id="@+id/action_time_diary_to_time_library"
+            app:destination="@id/nav_time_library" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_time_library"
+        android:name="com.pet.desktop.ui.time.TimeLibraryFragment"
+        android:label="时光库">
+        <action
+            android:id="@+id/action_time_library_to_archive_set"
+            app:destination="@id/nav_time_archive_set" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_time_archive_set"
+        android:name="com.pet.desktop.ui.time.TimeArchiveSetFragment"
+        android:label="档案集">
+        <argument
+            android:name="group_id"
+            app:argType="string" />
+        <argument
+            android:name="group_title"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_archive_set_to_memory_detail"
+            app:destination="@id/nav_time_memory_detail" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_time_memory_detail"
+        android:name="com.pet.desktop.ui.time.TimeMemoryDetailFragment"
+        android:label="时光档案">
+        <argument
+            android:name="memory_id"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_life_review"
+        android:name="com.pet.desktop.ui.review.LifeReviewFragment"
+        android:label="生活回看" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.pet.desktop.ui.settings.SettingsFragment"
+        android:label="设置" />
+
+    <fragment
+        android:id="@+id/nav_time_agent_edit"
+        android:name="com.pet.desktop.ui.home.TimeAgentEditFragment"
+        android:label="人物形象编辑" />
+
+</navigation>

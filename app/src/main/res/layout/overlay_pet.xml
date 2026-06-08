@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.pet.desktop.ui.overlay.TouchInterceptLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="120dp"
+    android:layout_height="120dp">
+
+    <pl.droidsonroids.gif.GifImageView
+        android:id="@+id/gif_pet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:src="@drawable/pet_placeholder" />
+
+    <com.pet.desktop.live2d.PetRenderView
+        android:id="@+id/live2d_pet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <WebView
+        android:id="@+id/webview_live2d"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone" />
+
+</com.pet.desktop.ui.overlay.TouchInterceptLayout>

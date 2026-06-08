@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/care_bg"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="传感器实时数据" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/care_text" android:layout_marginBottom="8dp" />
+
+        <!-- Scene Inference -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:padding="12dp" android:layout_marginBottom="8dp" android:gravity="center_vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏠" android:textSize="22sp" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+                <TextView android:id="@+id/tv_scene" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="宠物觉得: 分析中..." android:textSize="13sp" android:textColor="@color/care_text" android:textStyle="bold" />
+                <TextView android:id="@+id/tv_scene_detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="11sp" android:textColor="@color/care_text_muted" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- IMU -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="12dp" android:layout_marginBottom="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📱 加速度计 (IMU)" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/care_text" />
+            <TextView android:id="@+id/tv_accel_x" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="X: 0.00 m/s²" android:textSize="13sp" android:textColor="@color/care_warm" android:layout_marginTop="4dp" />
+            <TextView android:id="@+id/tv_accel_y" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Y: 0.00 m/s²" android:textSize="13sp" android:textColor="@color/care_success" />
+            <TextView android:id="@+id/tv_accel_z" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Z: 9.81 m/s²" android:textSize="13sp" android:textColor="@color/care_primary" />
+            <TextView android:id="@+id/tv_motion_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="状态: 静止" android:textSize="12sp" android:textColor="@color/care_text_muted" android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- Light -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="12dp" android:layout_marginBottom="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💡 光线传感器" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/care_text" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="4dp">
+                <TextView android:id="@+id/tv_light_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 lux" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/care_warm" />
+                <ProgressBar android:id="@+id/pb_light" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="1" android:layout_marginStart="12dp" android:max="1000" android:progressDrawable="@drawable/progress_happiness" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Sound -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="12dp" android:layout_marginBottom="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎤 麦克风" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/care_text" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="4dp">
+                <TextView android:id="@+id/tv_sound_db" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-- dB" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/care_text" />
+                <ProgressBar android:id="@+id/pb_sound" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="1" android:layout_marginStart="12dp" android:max="100" android:progressDrawable="@drawable/progress_affection" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Camera -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="12dp" android:layout_marginBottom="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📷 摄像头(表情检测)" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/care_text" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginTop="8dp">
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/camera_preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:background="#90000000"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="😢" android:textSize="16sp" />
+                    <ProgressBar android:id="@+id/pb_smile" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_height="12dp" android:layout_weight="1" android:layout_marginHorizontal="8dp" android:max="100" android:progress="50" android:progressDrawable="@drawable/progress_emotion_axis" />
+                    <TextView android:id="@+id/tv_smile_emoji" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="😊" android:textSize="16sp" />
+                </LinearLayout>
+            </FrameLayout>
+            <TextView android:id="@+id/tv_face_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="12sp" android:textColor="@color/care_text_muted" android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- Event Log -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="📋 事件日志" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/care_text" />
+            <TextView android:id="@+id/tv_event_log" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="等待事件..." android:textSize="11sp" android:textColor="@color/care_text_muted" android:layout_marginTop="4dp" android:maxLines="15" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
+

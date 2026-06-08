@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DesktopPet | 随身见证者</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #5f6776;
+      --paper: #f7f8f4;
+      --white: #ffffff;
+      --line: rgba(17, 24, 39, 0.12);
+      --green: #1f8a70;
+      --blue: #2563eb;
+      --coral: #e85d4f;
+      --yellow: #f2b84b;
+      --deep: #18202f;
+      --radius: 8px;
+      --shadow: 0 20px 60px rgba(17, 24, 39, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px clamp(18px, 4vw, 54px);
+      color: var(--white);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0));
+      pointer-events: none;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0;
+      pointer-events: auto;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .nav a {
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 12, 24, 0.88) 0%, rgba(6, 12, 24, 0.58) 46%, rgba(6, 12, 24, 0.18) 100%),
+        url("../presentation/assets/life-hero.png") center / cover no-repeat;
+      transform: scale(1.02);
+    }
+
+    .hero-content {
+      position: relative;
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 120px 0 86px;
+      color: var(--white);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      color: #b5f1dd;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 3px;
+      background: #b5f1dd;
+      border-radius: 99px;
+    }
+
+    h1 {
+      margin: 18px 0 18px;
+      max-width: 880px;
+      font-size: clamp(52px, 9vw, 116px);
+      line-height: 0.94;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .hero-sub {
+      max-width: 760px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(18px, 2.4vw, 27px);
+      line-height: 1.42;
+      margin: 0 0 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .button.primary {
+      background: #ffffff;
+      color: #132033;
+      border-color: #ffffff;
+    }
+
+    .section {
+      padding: clamp(64px, 9vw, 116px) clamp(18px, 4vw, 54px);
+    }
+
+    .section.dark {
+      background: var(--deep);
+      color: var(--white);
+    }
+
+    .section.white {
+      background: var(--white);
+    }
+
+    .wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(280px, 0.58fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 68px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--muted);
+    }
+
+    .dark .lead { color: rgba(255, 255, 255, 0.74); }
+
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.62);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .dark .pill {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(340px, 0.86fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    .visual {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #dfe7df;
+    }
+
+    .visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .big-quote {
+      font-size: clamp(28px, 4vw, 52px);
+      line-height: 1.12;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .big-quote strong { color: var(--coral); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 22px;
+    }
+
+    .dark .card {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .dark .card p { color: rgba(255, 255, 255, 0.72); }
+
+    .number {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .card:nth-child(2) .number { background: var(--green); }
+    .card:nth-child(3) .number { background: var(--coral); }
+
+    .sensor-map {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .sensor {
+      min-height: 120px;
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sensor b {
+      font-size: 16px;
+    }
+
+    .sensor span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .sensor:nth-child(1) { border-top: 5px solid var(--green); }
+    .sensor:nth-child(2) { border-top: 5px solid var(--yellow); }
+    .sensor:nth-child(3) { border-top: 5px solid var(--coral); }
+    .sensor:nth-child(4) { border-top: 5px solid var(--blue); }
+    .sensor:nth-child(5) { border-top: 5px solid #6d7b8d; }
+    .sensor:nth-child(6) { border-top: 5px solid #111827; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .step {
+      padding: 24px 18px 26px;
+      border-right: 1px solid var(--line);
+      min-height: 220px;
+    }
+
+    .step:last-child { border-right: 0; }
+    .step small {
+      display: block;
+      font-weight: 900;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .demo-panel {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 28px;
+      align-items: stretch;
+      border-radius: var(--radius);
+      background: #111827;
+      color: var(--white);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .phone {
+      min-height: 560px;
+      background:
+        linear-gradient(rgba(8, 13, 23, 0.26), rgba(8, 13, 23, 0.62)),
+        url("../presentation/assets/product-default-panel.png") center / cover no-repeat;
+      position: relative;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pet-float {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      left: 36px;
+      top: 120px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+    }
+
+    .pet-float img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+    }
+
+    .bubble {
+      position: absolute;
+      left: 88px;
+      top: 64px;
+      width: 190px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .report {
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .report h3 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.1;
+    }
+
+    .report-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .report-item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .report-item time {
+      font-weight: 900;
+      color: #b5f1dd;
+    }
+
+    .report-item p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pet-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pet-card img {
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .pet-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .pet-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .quote-wall {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .quote {
+      border-left: 6px solid var(--coral);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px 22px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: clamp(20px, 2.5vw, 30px);
+      line-height: 1.28;
+      font-weight: 900;
+    }
+
+    .final {
+      min-height: 72vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        linear-gradient(rgba(24, 32, 47, 0.76), rgba(24, 32, 47, 0.78)),
+        url("../presentation/assets/opc-sensing-demo.png") center / cover no-repeat;
+      color: var(--white);
+      padding: clamp(72px, 10vw, 128px) 18px;
+    }
+
+    .final h2 {
+      max-width: 1040px;
+      margin: 0 auto 22px;
+    }
+
+    .final p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(18px, 2vw, 24px);
+    }
+
+    @media (max-width: 920px) {
+      .nav { display: none; }
+      .section-head,
+      .split,
+      .demo-panel {
+        grid-template-columns: 1fr;
+      }
+      .grid,
+      .showcase,
+      .quote-wall {
+        grid-template-columns: 1fr;
+      }
+      .sensor-map {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+      .step {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        min-height: auto;
+      }
+      .step:last-child { border-bottom: 0; }
+      .phone { min-height: 440px; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-content { padding-bottom: 62px; }
+      .sensor-map { grid-template-columns: 1fr; }
+      .report { padding: 24px; }
+      .report-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">DesktopPet</div>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#concept">概念</a>
+      <a href="#senses">五感</a>
+      <a href="#story">故事</a>
+      <a href="#demo">演示</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <div class="eyebrow">AI Native Companion</div>
+        <h1>DesktopPet</h1>
+        <p class="hero-sub">把任意照片变成电子生命，并让它借助手机多传感器陪你经历、理解、记录生活。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#concept">看核心概念</a>
+          <a class="button" href="#demo">看演示闭环</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="concept">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Core Idea</p>
+          <p class="big-quote">传统桌宠是你养它。<br><strong>DesktopPet 是你带它生活，它替你记住生活。</strong></p>
+          <div class="pill-row">
+            <span class="pill">照片生成身体</span>
+            <span class="pill">传感器成为五感</span>
+            <span class="pill">Agent 形成记忆</span>
+            <span class="pill">报告变成故事</span>
+          </div>
+        </div>
+        <div class="visual">
+          <img src="../presentation/assets/opc-memory-agent.png" alt="DesktopPet 记忆与 Agent 展示图">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>我们不是又一个会聊天的贴纸</h2>
+          <p class="lead">真正的新意不是“AI 能回复”，而是一个由用户创造的角色，借手机的感官在场、旁观、记忆，并把日常解释成自己的经历。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="number">1</span>
+            <h3>不是 AI 聊天宠物</h3>
+            <p>它能用运动、声音、光线、摄像头和系统状态感知环境，不只是等用户打字。</p>
+          </article>
+          <article class="card">
+            <span class="number">2</span>
+            <h3>不是图像换皮肤</h3>
+            <p>拍照生成的是今天陪你的角色。猫、玩偶、朋友、奶茶，都能获得自己的叙事视角。</p>
+          </article>
+          <article class="card">
+            <span class="number">3</span>
+            <h3>不是数据记录器</h3>
+            <p>我们不输出冰冷参数，而是把一天变成宠物视角的图文故事。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="senses">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>手机就是它的五感</h2>
+          <p class="lead">多传感器不是技术堆料，而是让电子生命理解现实世界的入口。</p>
+        </div>
+        <div class="sensor-map">
+          <div class="sensor"><b>运动</b><span>它知道自己被带着移动、摇晃、停下。</span></div>
+          <div class="sensor"><b>光线</b><span>它感到天亮、变暗、进入休息氛围。</span></div>
+          <div class="sensor"><b>声音</b><span>它听见热闹、安静、突然的大声。</span></div>
+          <div class="sensor"><b>表情</b><span>它捕捉用户笑起来的一瞬间。</span></div>
+          <div class="sensor"><b>系统</b><span>它把低电量和充电解释成共同状态。</span></div>
+          <div class="sensor"><b>时间</b><span>它形成早晚节律和生活习惯。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="story">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>从照片到一天的故事</h2>
+          <p class="lead">完整闭环只有五步：创造它、带它经历、让它表达、留下记忆、讲述今天。</p>
+        </div>
+        <div class="timeline">
+          <div class="step">
+            <small>01</small>
+            <h3>创造它</h3>
+            <p>拍照生成一个电子朋友。照片不只是皮肤，而是它的身体。</p>
+          </div>
+          <div class="step">
+            <small>02</small>
+            <h3>带它经历</h3>
+            <p>用户正常生活，手机传感器记录关键片段。</p>
+          </div>
+          <div class="step">
+            <small>03</small>
+            <h3>即时表达</h3>
+            <p>晃动、吵闹、暗光、笑脸，都会变成宠物反应。</p>
+          </div>
+          <div class="step">
+            <small>04</small>
+            <h3>形成记忆</h3>
+            <p>它记住用户说累了、笑过、忙过、带它出门过。</p>
+          </div>
+          <div class="step">
+            <small>05</small>
+            <h3>讲述今天</h3>
+            <p>晚上输出宠物视角图文报告，让日常变成故事。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>演示闭环：它真的在场</h2>
+          <p class="lead">一个 5 分钟 demo 可以从召唤宠物开始，到生成旁观报告结束。观众看到的是“它跟我经历了一天”。</p>
+        </div>
+        <div class="demo-panel">
+          <div class="phone" aria-label="手机展示区域">
+            <div class="bubble">你刚才笑了，我记住了。</div>
+            <div class="pet-float">
+              <img src="../presentation/assets/pet-happy.gif" alt="开心的桌面宠物动画">
+            </div>
+          </div>
+          <div class="report">
+            <h3>小宠今天跟你经历了什么</h3>
+            <div class="report-list">
+              <div class="report-item">
+                <time>09:20</time>
+                <p>你带着我移动了很久，我有点晕，但很兴奋。</p>
+              </div>
+              <div class="report-item">
+                <time>14:10</time>
+                <p>周围很吵，我猜我们到了热闹的地方。</p>
+              </div>
+              <div class="report-item">
+                <time>20:35</time>
+                <p>灯暗下来了，我觉得你该休息了。</p>
+              </div>
+              <div class="report-item">
+                <time>总结</time>
+                <p>今天你很忙，但不是一个人忙。我一直在旁边看着。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>每张照片都是一种玩法</h2>
+          <p class="lead">同一套传感器记录，因为角色不同，会生成完全不同的生活叙事。</p>
+        </div>
+        <div class="showcase">
+          <article class="pet-card">
+            <div>
+              <img src="../presentation/assets/pet-walk.gif" alt="行走宠物动画">
+              <h3>贴心记录员</h3>
+              <p>适合人像和朋友照片，关心、总结、提醒。</p>
+            </div>
+          </article>
+          <article class="pet-card">
+            <div>
+              <img src="../presentation/assets/pet-shake-dizzy.gif" alt="晕眩宠物动画">
+              <h3>好奇探险家</h3>
+              <p>适合玩偶和物品，强烈感知环境变化。</p>
+            </div>
+          </article>
+          <article class="pet-card">
+            <div>
+              <img src="../app/src/main/assets/animations/skin_gremlin/baby/talk.gif" alt="说话宠物动画">
+              <h3>吐槽搭子</h3>
+              <p>适合奶茶、工牌、钥匙，把一天写成段子。</p>
+            </div>
+          </article>
+          <article class="pet-card">
+            <div>
+              <img src="../presentation/assets/pet-sleep.gif" alt="睡觉宠物动画">
+              <h3>任务小秘书</h3>
+              <p>适合团队吉祥物，管理待办、提醒、任务分派。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>展示时就这样讲</h2>
+          <p class="lead">我们要讲的是一个足够容易被记住的概念，而不是功能清单。</p>
+        </div>
+        <div class="quote-wall">
+          <div class="quote">这不是换皮肤，这是给一个电子生命造身体。</div>
+          <div class="quote">手机的传感器不是参数，是它的眼睛、耳朵和触觉。</div>
+          <div class="quote">我们不做冷冰冰的记录器，我们让生活被一个角色记住。</div>
+          <div class="quote">最强的分享点是：它用自己的视角写了我的一天。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div>
+        <h2>从陪伴出发，长出真正的随身 Agent</h2>
+        <p>DesktopPet 最终不是一个桌面宠物 App，而是一个有形象、有感官、有记忆、有行动能力的随身生活 Agent。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

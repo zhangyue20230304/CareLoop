@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DesktopPet"
+rootProject.name = "CareLoop"
 include(":app")
